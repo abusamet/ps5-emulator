@@ -9,6 +9,10 @@ compatibility on the easier PS4); the PS5 is harder.
 - ELF/SELF parser, CPU interpreter skeleton, page-based memory,
   PM4 parser, kernel HLE scaffolding, storage/audio/input/frontend/
   compat/perf modules, 11 passing unit tests, clean-build verified.
+- Windows 11 build (MinGW-w64 cross-compile, Dec 2026):
+  `ps5emu.exe` + `ps5emu_bench.exe`, statically linked, PE-verified
+  (imports only KERNEL32.dll/msvcrt.dll). Run on a real Windows 11
+  machine still untested — see docs/windows-build.md.
 - Exit criterion: `cmake --build` + `ctest` green from a clean checkout.
 
 ## Phase 1 — Loader + interpreter bring-up
@@ -94,3 +98,4 @@ compatibility on the easier PS4); the PS5 is harder.
 | Multithreading | Done (infra) | Thread pool; per-subsystem locking as it lands |
 | Frame pacing | Done | Pacer with jitter measurement |
 | Save states | Done (CPU+RAM) | CRC-checked; GPU/audio/kernel state TBD |
+| Windows 11 build | Done (cross-compiled) | MinGW-w64, static runtime; PE-verified, run on real Windows 11 untested |

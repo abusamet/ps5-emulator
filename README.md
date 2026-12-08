@@ -102,6 +102,24 @@ ctest --test-dir build --output-on-failure
 
 This builds the `ps5emu` CLI and runs the unit tests.
 
+### Windows 11
+
+Prebuilt Windows zips are attached to GitHub releases when published.
+To build `ps5emu.exe` yourself, cross-compile from Linux with
+MinGW-w64 (verified) or build natively with MSVC — full instructions
+in [docs/windows-build.md](docs/windows-build.md):
+
+```bash
+cmake -S . -B build-win -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/mingw-w64-x86_64.cmake \
+  -DBUILD_TESTING=OFF
+cmake --build build-win -j
+# → build-win/ps5emu.exe, build-win/ps5emu_bench.exe (statically linked)
+```
+
+The Windows exe is cross-compiled and PE-verified, but it has not
+been run on a real Windows 11 machine yet — that step is still open.
+
 ## Usage
 
 ```bash
