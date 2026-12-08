@@ -16,6 +16,12 @@ compatibility on the easier PS4); the PS5 is harder.
 - Firmware architecture research (Dec 2026): boot chain, Orbis OS,
   PUP packages, security model, and module loading from public
   sources — see docs/firmware-architecture.md.
+- PUP format research + decoder tool (Dec 2026): the 14.23 update PUP
+  parsed end-to-end (SLB2 wrapper, inner fragment, entry table) with
+  the decode pipeline and the honest blocker documented — no public
+  key decrypts the container — see docs/pup-format.md and
+  `tools/pup-decrypt/` (`ps5emu-pup`: list/info/extract/decrypt, keys
+  only from a file outside the repo, refuses without them).
 - Graphical interface (Dec 2026): Dear ImGui + SDL2 frontend
   (`ps5emu-gui`) with library, launch, settings, controls,
   compatibility and log views, plus the GTA VI blocker profile — see

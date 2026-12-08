@@ -78,6 +78,7 @@ add_library(ps5emu_core
   src/kernel/trophy.cpp
   src/kernel/profile.cpp
   src/storage/pkg.cpp
+  src/storage/pup.cpp
   src/storage/filesystem.cpp
   src/storage/ssd.cpp
   src/audio/audio.cpp
@@ -95,6 +96,21 @@ target_include_directories(ps5emu_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 # dlopen() for the Vulkan loader probe (src/gpu/capabilities.cpp).
 # CMAKE_DL_LIBS is empty on glibc >= 2.34 and "dl" on older systems.
 target_link_libraries(ps5emu_core PUBLIC ${CMAKE_DL_LIBS})
+
+# PUP decryption scaffolding (src/storage/pup.cpp) needs OpenSSL (AES) and
+# zlib (segment decompression). Both are optional: when either is missing
+# (e.g. the MinGW cross build) the parser still builds and the crypto
+# functions report "not compiled in" instead of decrypting. See
+# docs/pup-format.md.
+find_package(OpenSSL QUIET)
+find_package(ZLIB QUIET)
+if(OpenSSL_FOUND AND ZLIB_FOUND)
+  target_compile_definitions(ps5emu_core PUBLIC PS5EMU_HAVE_PUP_CRYPTO)
+  target_link_libraries(ps5emu_core PUBLIC OpenSSL::Crypto ZLIB::ZLIB)
+else()
+  message(STATUS "PUP crypto disabled: OpenSSL or zlib not found "
+                 "(parser still builds; decrypt/decompress will refuse)")
+endif()
 
 # ---------------------------------------------------------------------------
 # CLI
@@ -154,6 +170,11 @@ if(PS5EMU_BUILD_GUI)
   endif()
 endif()
 
+# PUP decoder CLI (tools/pup-decrypt/): list/info/extract/decrypt for
+# PS5 update packages. Keys are never embedded; see its README.
+add_executable(ps5emu-pup tools/pup-decrypt/main.cpp)
+target_link_libraries(ps5emu-pup PRIVATE ps5emu_core)
+
 # ---------------------------------------------------------------------------
 # Tests (CTest). Each test binary links the core library.
 # ---------------------------------------------------------------------------
@@ -162,7 +183,7 @@ if(BUILD_TESTING)
   foreach(test_name IN ITEMS
       test_elf test_self test_memory test_cpu test_cpu_features test_gpu
       test_dlss test_raytracing test_capabilities
-      test_pkg test_patches test_savestate test_audio test_compat test_gta_vi)
+      test_pkg test_pup test_patches test_savestate test_audio test_compat test_gta_vi)
     add_executable(${test_name} tests/${test_name}.cpp)
     target_link_libraries(${test_name} PRIVATE ps5emu_core)
     add_test(NAME ${test_name} COMMAND ${test_name})

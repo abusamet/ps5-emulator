@@ -229,6 +229,17 @@ public jailbreak research has shown, SELF/SPRX/NID loading, and
 storage — plus what is *not* publicly known, and which parts of it
 this emulator models and which are deliberately out of scope.
 
+## PUP decoder
+
+[docs/pup-format.md](docs/pup-format.md) documents the PS5 update
+package format from a real 14.23 PUP: the SLB2 outer wrapper, the
+inner fragment, the entry table, and the full decode pipeline — and
+the honest blocker (no public key decrypts the PUP container; see
+the doc). The `ps5emu-pup` tool ([tools/pup-decrypt/](tools/pup-decrypt/))
+lists entries, extracts components, and can AES-decrypt a range with
+keys supplied only from a file outside the repo. It refuses to
+decrypt without keys, and no key is ever embedded in it.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The hard rules: no copyrighted

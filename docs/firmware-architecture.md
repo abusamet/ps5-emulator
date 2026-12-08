@@ -373,7 +373,7 @@ details to guess:
 | Virtual filesystem | `src/storage/filesystem.cpp` | Done — mounts, traversal protection |
 | SSD model | `src/storage/ssd.cpp` | Done — 5.5 GB/s bandwidth model + async queue |
 | Memory / GDDR6 pools | `src/memory/` | Done — 16 KiB pages, garlic/onion pools |
-| PUP / SLB2 parsing | — | **Out of scope** — the emulator never installs firmware; document only |
+| PUP / SLB2 parsing | `src/storage/pup.cpp`, `tools/pup-decrypt/` | Done (Dec 2026) — parses the outer wrapper and decrypted-fragment entry tables; see `docs/pup-format.md`. The emulator never installs firmware, and decryption is blocked: no public key opens the container (see the doc). |
 | Secure boot / SAMU / keys | — | **Out of scope, deliberately** — no decryption, no signature verification, no keys, ever |
 | Hypervisor / XOM / NPT | — | **Out of scope** — the emulator is a user-mode model of the game world, not of the security boundary |
 | Encrypted internal filesystem | — | **Out of scope** — the virtual filesystem is a plain host directory tree by design |
