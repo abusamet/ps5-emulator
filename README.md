@@ -191,6 +191,15 @@ compatibility on the *easier* PS4; the PS5 is harder.
 [docs/file-formats.md](docs/file-formats.md) documents the ELF/SELF
 structures this loader understands, with sources.
 
+## Firmware architecture
+
+[docs/firmware-architecture.md](docs/firmware-architecture.md)
+researches the PS5 firmware from public sources: boot chain and
+SAMU, Orbis OS, PUP update packages, the security model and what
+public jailbreak research has shown, SELF/SPRX/NID loading, and
+storage — plus what is *not* publicly known, and which parts of it
+this emulator models and which are deliberately out of scope.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The hard rules: no copyrighted

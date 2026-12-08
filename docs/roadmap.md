@@ -13,6 +13,9 @@ compatibility on the easier PS4); the PS5 is harder.
   `ps5emu.exe` + `ps5emu_bench.exe`, statically linked, PE-verified
   (imports only KERNEL32.dll/msvcrt.dll). Run on a real Windows 11
   machine still untested — see docs/windows-build.md.
+- Firmware architecture research (Dec 2026): boot chain, Orbis OS,
+  PUP packages, security model, and module loading from public
+  sources — see docs/firmware-architecture.md.
 - Exit criterion: `cmake --build` + `ctest` green from a clean checkout.
 
 ## Phase 1 — Loader + interpreter bring-up
