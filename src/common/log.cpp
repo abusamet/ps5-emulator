@@ -14,11 +14,17 @@ namespace {
 LogLevel g_level = LogLevel::Info;
 std::ofstream g_file;
 std::mutex g_mutex;
+LogSink g_sink;
 
 }  // namespace
 
 void set_log_level(LogLevel level) { g_level = level; }
 LogLevel log_level() { return g_level; }
+
+void set_log_sink(LogSink sink) {
+  std::lock_guard<std::mutex> lock(g_mutex);
+  g_sink = std::move(sink);
+}
 
 void set_log_file(const std::string& path) {
   std::lock_guard<std::mutex> lock(g_mutex);
@@ -61,6 +67,7 @@ void log(LogLevel level, const std::string& subsystem, const std::string& messag
   std::lock_guard<std::mutex> lock(g_mutex);
   std::cerr << line.str();
   if (g_file.is_open()) g_file << line.str();
+  if (g_sink) g_sink(level, subsystem, message);
 }
 
 }  // namespace ps5emu

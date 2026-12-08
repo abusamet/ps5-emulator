@@ -145,6 +145,32 @@ A `--elf` file must be a file you are legally entitled to use. PS5 game
 files are encrypted and signed; this loader reads headers only and cannot
 decrypt anything.
 
+## Graphical interface
+
+```bash
+./build/ps5emu-gui --game /path/to/games
+```
+
+`ps5emu-gui` is a Dear ImGui + SDL2 frontend (see
+[docs/gui.md](docs/gui.md)): game library with search and favourites,
+launch flow, settings (graphics/audio/paths/per-game), DualSense
+button mapping, compatibility view, and a live log viewer. The
+emulator runs in per-frame slices so the interface stays responsive;
+pause, save/load state slots, and an FPS/steps OSD are in the
+Emulation view. There is no video output yet — the GPU renderer does
+not exist — so the viewport is a placeholder and the register dump is
+the only "picture".
+
+## Grand Theft Auto VI
+
+No PS5 emulator in the world can play GTA VI. The furthest emulator
+(KytyPS5) stops at the logo; see
+[docs/gta-vi-compatibility.md](docs/gta-vi-compatibility.md) for the
+blockers and sources. This repo has a playable *interface* and the
+compatibility groundwork — it does not make GTA VI playable, and
+nothing here claims otherwise. Every "GTA 6 PC download" is fake;
+several distribute an infostealer.
+
 ## Architecture
 
 See [docs/architecture.md](docs/architecture.md). The short version:
@@ -174,7 +200,10 @@ game file (ELF/SELF/PKG)
       └── storage ── PKG, virtual filesystem, SSD model
 
   frontend        ── game list, settings, per-game config, debugger, logging
-  compat          ── compatibility database, patches/hacks
+  gui             ── Dear ImGui + SDL2 interface: library, launch, settings,
+      │              controls, compatibility, log viewer, save states, OSD
+      ▼
+  compat          ── compatibility database, patches/hacks, GTA VI profile
   perf            ── frame pacing, save states, multithreading
 ```
 

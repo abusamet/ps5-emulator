@@ -59,3 +59,13 @@ Typical uses: FPS unlock (a 30 FPS cap is usually a game-side wait or a
 vsync-locked frame counter — patch the wait), bypassing a check the
 emulator cannot satisfy yet, forcing a setting. The same mechanism
 shadPS4's patches/cheats system and RPCS3's patch.yml provide.
+
+## Grand Theft Auto VI
+
+GTA VI (`PPSA38500`) has its own profile in `src/compat/gta_vi.{h,cpp}`
+and a full write-up in [docs/gta-vi-compatibility.md](gta-vi-compatibility.md).
+Short version: status `nothing` in ps5emu, best public status "Logo"
+(KytyPS5, Nov 2026), and no PS5 emulator in the world can play it.
+The profile lists 7 blockers with evidence sources, and the GUI's
+Compatibility view renders them. The bundled database
+(`data/compat.tsv`) carries the GTA VI row.

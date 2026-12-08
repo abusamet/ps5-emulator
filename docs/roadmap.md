@@ -16,6 +16,10 @@ compatibility on the easier PS4); the PS5 is harder.
 - Firmware architecture research (Dec 2026): boot chain, Orbis OS,
   PUP packages, security model, and module loading from public
   sources — see docs/firmware-architecture.md.
+- Graphical interface (Dec 2026): Dear ImGui + SDL2 frontend
+  (`ps5emu-gui`) with library, launch, settings, controls,
+  compatibility and log views, plus the GTA VI blocker profile — see
+  docs/gui.md and docs/gta-vi-compatibility.md.
 - Exit criterion: `cmake --build` + `ctest` green from a clean checkout.
 
 ## Phase 1 — Loader + interpreter bring-up
@@ -93,6 +97,8 @@ compatibility on the easier PS4); the PS5 is harder.
 | Trophies | Done | Real Platinum rule |
 | User profiles | Done | File-based profiles |
 | Game list / frontend | Done | Scan + param.sfo + save/load |
+| Graphical interface (ps5emu-gui) | Done | ImGui + SDL2: library, launch, settings, controls, compat, log, save states, OSD — no video output yet |
+| GTA VI compatibility profile | Done (groundwork) | 7 blockers documented with sources; game is `nothing` in ps5emu, "Logo" best public |
 | Settings / per-game config | Done | Global INI + per-game overrides |
 | Debugger | Done | Breakpoints, step, regs/mem dump, REPL (interpreter) |
 | Logging | Done | Leveled, subsystem-tagged, optional file |

@@ -2,9 +2,10 @@
 
 ## What exists today
 
-The frontend is a CLI (`src/main.cpp`) plus library modules. A graphical
-UI (Qt/ImGui, like shadPS4's QtLauncher) is planned; the CLI is the
-frontend until the emulation core earns one.
+The frontend is a CLI (`src/main.cpp`) plus library modules, and a
+graphical interface (`src/gui/`, binary `ps5emu-gui`) built on Dear
+ImGui + SDL2 + OpenGL — see [docs/gui.md](gui.md) for the full
+description. The GUI shares the whole core library with the CLI.
 
 ### Game list (`src/frontend/gamelist.{h,cpp}`)
 
@@ -45,12 +46,11 @@ frontend until the emulation core earns one.
 
 ## Planned GUI
 
-When the core can boot a homebrew demo, the GUI work starts:
+The GUI exists now (see [docs/gui.md](gui.md)). Still missing:
 
 - Game list with icons (from ICON0.PNG in the PKG), search, favourites
-  — the shadPS4 QtLauncher columns are the reference (icon, name,
-  serial, region, firmware, size, version, play time, path, favourite).
-- Settings tabs (General, Graphics, Input, Paths, Log, Debug).
-- Debugger window (disassembly, memory view, breakpoints).
+  — search and favourites are done; icons are not.
+- Debugger window (disassembly, memory view, breakpoints) — the CLI
+  REPL is still the debugger.
 - Trophy viewer, Discord Rich Presence, Big Picture Mode — all later,
   all optional.

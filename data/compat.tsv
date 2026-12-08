@@ -1,0 +1,8 @@
+# ps5emu compatibility database (bundled copy).
+# Format: title_id<TAB>title<TAB>status<TAB>version<TAB>notes
+# Status: nothing | loads | intro | ingame | playable
+# The GUI loads <user_dir>/compat.tsv first and falls back to this file.
+# GTA VI is listed here because it is the game everyone asks about; its
+# full blocker profile lives in src/compat/gta_vi.cpp and
+# docs/gta-vi-compatibility.md.
+PPSA38500	Grand Theft Auto VI	nothing	1.00	Best public status: Logo (KytyPS5, Nov 2026). No PS5 emulator can play GTA VI.
